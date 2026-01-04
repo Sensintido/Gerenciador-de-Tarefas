@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Domine:wght@400..700&family=Lilita+One&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Domine", serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f2027, #050a0f);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* ================= HEADER ================= */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header .icon {
+  background: #134e4a;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+}
+
+.header p {
+  color: #9ca3af;
+  margin-top: 8px;
+}
+
+.logo {
+  width: 250px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* ================= INPUT ================= */
+.task-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #020617;
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+  border: 1px solid #1e293b;
+}
+
+.task-input-wrapper input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  padding: 10px;
+}
+
+/* INPUT DE DATA ESCONDIDO */
+.hidden-date {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ================= BOTÕES ================= */
+.add-btn {
+  background: #14b8a6;
+  color: #000;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.add-btn:hover {
+  opacity: 0.9;
+}
+
+/* BOTÃO PRAZO */
+.deadline-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.deadline-btn.active {
+  color: #14b8a6;
+}
+
+.deadline-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ================= FILTERS ================= */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.filters .buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  background: #020617;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #14b8a6;
+  color: #000;
+}
+
+/* ================= LISTA ================= */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ================= TASK CARD ================= */
+.task-card {
+  background: #020617;
+  padding: 16px 18px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card.done span {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.task-card .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #14b8a6;
+  background: transparent;
+  cursor: pointer;
+}
+
+.check.checked {
+  background: #14b8a6;
+}
+
+.task-card .right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================= BADGE DATA ================= */
+.badge.date {
+  background: #134e4a;
+  color: #5eead4;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge.date img {
+  width: 14px;
+  height: 14px;
+}
+
+/* ================= ICON BUTTON ================= */
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.icon-btn img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+}
+
+.icon-btn:hover img {
+  opacity: 1;
+}
+
+.icon-btn.delete:hover {
+  background: #450a0a;
+}
+
+
+.edit-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #14b8a6;
+  color: #fff;
+  outline: none;
+
+  font-size: 1rem;
+
+  flex: 1;             
+  min-width: 200px;     
+  padding: 4px 2px;
+
+  display: block;
+}
+
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 60px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 40px 14px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .logo {
+    width: 200px;
+    height: auto;
+  }
+
+  /* INPUT */
+  .task-input-wrapper {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .task-input-wrapper input[type="text"] {
+    flex: 1 1 100%;
+    padding: 12px;
+  }
+
+  .deadline-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .add-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* TASK CARD */
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .task-card .right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .badge.date {
+    font-size: 0.7rem;
+  }
+}
+.task-card {
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.task-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.add-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+.check {
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.check.checked {
+  transform: scale(1.1);
+}
+.icon-btn {
+  transition: background 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.05);
+}
+/* LIXEIRA */
+.icon-btn.delete img {
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn.delete:hover img {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(92%) 
+          saturate(746%) hue-rotate(335deg) brightness(96%) contrast(92%);
+  transform: scale(1.1);
+}
+
+.icon-btn.delete:active img {
+  transform: scale(0.95);
+}
+.filters button {
+  transition: 
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.filters button:hover {
+  transform: translateY(-1px);
+}
+
+.filters button.active {
+  background: #14b8a6;
+  color: #000;
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
+}
+
+.filters button:active {
+  transform: scale(0.96);
+}
+button,
+.icon-btn,
+.check {
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+.task-card {
+  animation: filterFade 0.25s ease;
+}
+
+@keyframes filterFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.subtitulo {
+  text-align: center;
+}
