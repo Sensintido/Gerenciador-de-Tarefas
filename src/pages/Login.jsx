@@ -15,8 +15,8 @@ export default function Login({ onLogin }) {
   return (
     <div className="login-container">
       <form className="login-card" onSubmit={handleSubmit}>
-        <h1 className="login-title">Task Manager</h1>
-        <p className="login-subtitle">Entre ou crie sua conta</p>
+        <h1 className="login-title">Gerenciador de Tarefas</h1>
+        <p className="login-subtitle">Entre em sua conta</p>
 
         <input
           className="login-input"
@@ -41,3 +41,4 @@ export default function Login({ onLogin }) {
     </div>
   )
 }
+
